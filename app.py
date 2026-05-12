@@ -17,11 +17,17 @@ import tempfile
 import traceback
 from pathlib import Path
 
-from flask import Flask, jsonify, request, send_file
+from flask_cors import CORS
 
 from extract_components_slim import unzip_incoming, process_theme, build_output_zip
 
-app = Flask(__name__)
+CORS(app, origins=[
+    "https://tyt-fashion.myharavan.com",
+    "https://www.tyt-fashion.myharavan.com"
+])CORS(app, origins=[
+    "https://tyt-fashion.myharavan.com",
+    "https://www.tyt-fashion.myharavan.com"
+])
 
 # Giới hạn upload 200MB
 app.config["MAX_CONTENT_LENGTH"] = 200 * 1024 * 1024
